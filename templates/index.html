@@ -1,32 +1,31 @@
+<!DOCTYPE html>
 <html>
 <head>
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
-    <script src="./static/mywebscript.js"></script>
-    <style>
-        .center-heading {
-            text-align: center;
+    <title>Emotion Detection</title>
+    <script>
+        async function analyzeEmotion() {
+            let text = document.getElementById("text").value;
+        
+            if (!text.trim()) {
+                document.getElementById("result").innerHTML =
+                    "Invalid text! Please try again!";
+                return;
+            }
+        
+            const response = await fetch(`/emotionDetector?textToAnalyze=${text}`);
+            const data = await response.json();
+        
+            document.getElementById("result").innerHTML = data.response;
         }
-    </style>
+        </script>
 </head>
+
 <body>
-    <div class="card">
-        <div class="card-body">
-            <h1 class="center-heading">NLP - Emotion Detection</h1> 
-            <div style="padding: 25px 25px 25px 25px;">
-            <h2 class="mb-3">
-                <label class="form-label">Please enter the text to be analyzed</label>
-                <input type="textarea" class="form-control" id="textToAnalyze">
-            </h2>
+    <h2>Emotion Detection App</h2>
 
-            <div style="padding: 25px 25px 25px 25px;">
-                <button onclick="RunSentimentAnalysis()" class="btn btn-secondary">Run Sentiment Analysis</button>
-            </div>
-            <div style="padding: 25px 25px 25px 25px;"></div>
-            <h2 class="mb-3">
-                <label class="form-label">Result of Emotion Detection</label>
-            </h2>
+    <input type="text" id="text" size="60">
+    <button onclick="analyzeEmotion()">Analyze</button>
 
-            <div id="system_response" style="padding: 25px 25px 25px 25px;"></div>
-        </div>
-    </div>
+    <p id="result"></p>
 </body>
+</html>
